@@ -8,6 +8,20 @@ class Solution:
     def maxDepth(self, root: TreeNode | None) -> int:
         if not root:
             return 0
-        return 1+ max(self.maxDepth(root.left), self.maxDepth(root.right))
+        q = deque([None,root])
+        res=1
+        while q:
+            cur= q.pop()
+            if cur:
+                if cur.left:
+                    q.appendleft(cur.left)
+                if cur.right:
+                    q.appendleft(cur.right)
+            elif q:
+                res+=1
+                q.appendleft(None)
+        return res
+
+        # return 1+ max(self.maxDepth(root.left), self.maxDepth(root.right))
 
         
